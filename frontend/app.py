@@ -4,7 +4,7 @@ import uuid
 import base64
 import os
 
-API_URL = "http://localhost:8000/api/v1"
+API_URL = os.environ.get("API_URL", "http://localhost:8000/api/v1")
 
 st.set_page_config(page_title="inwi Assistant", page_icon="inwi.png", layout="centered")
 
@@ -51,7 +51,7 @@ def call_api(message):
     try:
         r = requests.post(f"{API_URL}/chat",
             json={"message": message, "session_id": st.session_state.session_id},
-            timeout=30)
+            timeout=120)
         r.raise_for_status()
         return r.json()
     except Exception as e:

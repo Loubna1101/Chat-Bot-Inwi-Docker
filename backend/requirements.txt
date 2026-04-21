@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+python-dotenv
+chromadb
+sentence-transformers
+groq>=0.25.0
+pydantic
+torch --index-url https://download.pytorch.org/whl/cpu
+httpx>=0.27.0
